@@ -34,9 +34,76 @@
 <paragraph role="paragraph" id="par_id231717686233659"><emph>Calculation</emph>: a formula expression that uses all names within the LET function.</paragraph>
 <note id="par_id91717686350018"><emph>Calculation</emph> must be the last argument in the LET function.</note>
 <embed href="text/scalc/01/ful_func.xhp#func_head_example"/>
-<embed href="text/scalc/01/04060109.xhp#xmpl_periodic_elements"/>
-<paragraph role="paragraph" id="par_id121717701196975">Calculate the molar mass of the water molecule knowing that the molecule has 2 hydrogen atoms and one oxygen atom.</paragraph>
-<paragraph role="paragraph" id="par_id311717701158800"><input>=LET(mHydro; HLOOKUP("Hydrogen"; $A$1:$DO$4; 4; 0); mOxy; HLOOKUP("Oxygen"; $A$1:$DO$4; 4; 0); "The molar mass of water is "&amp;(mOxy+2*mHydro)&amp;" g/mol")</input> returns "The molar mass of water is 18.015 g/mol".</paragraph>
+<paragraph role="paragraph" id="par_id701796201500736">Suppose we have a extensive calculation such as</paragraph>
+<m:math xmlns:m="http://www.w3.org/1998/Math/MathML" display="block">
+ <m:semantics>
+  <m:mrow>
+   <m:mrow>
+    <m:mi>x</m:mi>
+    <m:mo stretchy="false">=</m:mo>
+    <m:mi>cos</m:mi>
+   </m:mrow>
+   <m:mrow>
+    <m:mo fence="true" form="prefix" stretchy="true">(</m:mo>
+    <m:mrow>
+     <m:mfrac>
+      <m:mrow>
+       <m:mi>π</m:mi>
+       <m:mo stretchy="false">×</m:mo>
+       <m:msup>
+        <m:mi mathvariant="normal">e</m:mi>
+        <m:mrow>
+         <m:mo fence="true" form="prefix" stretchy="false">(</m:mo>
+         <m:mrow>
+          <m:mrow>
+           <m:mi>α</m:mi>
+           <m:mo stretchy="false">+</m:mo>
+           <m:mn>35</m:mn>
+          </m:mrow>
+         </m:mrow>
+         <m:mo fence="true" form="postfix" stretchy="false">)</m:mo>
+        </m:mrow>
+       </m:msup>
+      </m:mrow>
+      <m:mn>180</m:mn>
+     </m:mfrac>
+    </m:mrow>
+    <m:mo fence="true" form="postfix" stretchy="true">)</m:mo>
+   </m:mrow>
+  </m:mrow>
+  <m:annotation encoding="StarMath 5.0">x = func cos left ( {{ %pi times func e^(%alpha + 35) } over 180} right )</m:annotation>
+ </m:semantics>
+</m:math>
+<paragraph role="paragraph" id="par_id721796202336590"><input>=COS(PI()*EXP(A1+35)/180)</input></paragraph>
+<paragraph role="paragraph" id="par_id581796201792545">and we want to compute</paragraph>
+<m:math xmlns:m="http://www.w3.org/1998/Math/MathML" display="block">
+ <m:semantics>
+  <m:mrow>
+   <m:mrow>
+    <m:mi>y</m:mi>
+    <m:mo stretchy="false">=</m:mo>
+    <m:mi>x</m:mi>
+   </m:mrow>
+   <m:mrow>
+    <m:mn>³</m:mn>
+    <m:mo stretchy="false">+</m:mo>
+    <m:mi>x</m:mi>
+   </m:mrow>
+   <m:mrow>
+    <m:mn>²</m:mn>
+    <m:mo stretchy="false">+</m:mo>
+    <m:mi>x</m:mi>
+    <m:mo stretchy="false">+</m:mo>
+    <m:mn>1</m:mn>
+   </m:mrow>
+  </m:mrow>
+  <m:annotation encoding="StarMath 5.0">y=x³ + x² + x + 1</m:annotation>
+ </m:semantics>
+</m:math>
+<paragraph role="paragraph" id="par_id51796202502809">The formula for <literal>y</literal> would be  <input>=COS(PI()*EXP(A1+35)/180)^3 + COS(PI()*EXP(A1+35)/180)^2 + COS(PI()*EXP(A1+35)/180) + 1</input> </paragraph>
+
+<paragraph role="paragraph" id="par_id81796203068142">Using the LET function, it becomes <input>=LET(x,COS(PI()*EXP(A1+35)/180),x^3+x^2+x+1)</input></paragraph>
+
 <embed href="text/scalc/01/common_func.xhp#sectiontechinfo"/>
 <embed href="text/scalc/00/avail_release.xhp#24.8"/>
 <embed href="text/scalc/01/common_func.xhp#notODFF"/>
