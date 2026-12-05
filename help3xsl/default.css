@@ -163,6 +163,7 @@
     --contents-current-border-color: var(--color-neutral-500);
     --xapian-search-color: var(--color-neutral-50);
     --sf-table-bg: inherit;
+    --donation-accent-color: var(--color-violet-700);
     --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
     --table-border-color: var(--color-neutral-400);
     --table-stripe-bg: var(--color-neutral-200);
@@ -175,15 +176,47 @@
 }
 
 /* ============================================================
+ *  HEADING COLOR BY PRODUcT
+ *  Using aliases from existing color palette:
+ *  writer → blue · impress → red · draw → amber · base → violet
+ *  calc → brand · math → red
+ *  ============================================================ */
+
+/* --- Light mode (default and html.light-mode) --- */
+html.swriter {
+    --heading-color: var(--color-blue-300);
+}
+
+html.scalc {
+    --heading-color: var(--color-brand-300);
+}
+
+html.simpress {
+    --heading-color: var(--color-red-300);
+}
+
+html.sdraw {
+    --heading-color: var(--color-amber-300);
+}
+
+html.sbase {
+    --heading-color: var(--color-violet-300);
+}
+
+html.smath {
+    --heading-color: var(--color-red-300);
+}
+
+/* ============================================================
  *  Precedence of theme icons (sun/moon) — default: light mode
  *  ============================================================ */
 
 #theme-toggle {
+    position: relative;
     display: grid;
     place-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    background: none;
     border: 0;
     cursor: pointer;
     color: var(--text-color);
@@ -196,7 +229,7 @@
     height: 2rem;
     transition:
         opacity 0.3s ease,
-        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        transform 0.4s cubic-bezier(0.4, 0, 0.2, 1),
 }
 
 #theme-toggle .sun {
@@ -301,6 +334,7 @@
         --contents-current-border-color: var(--color-violet-300);
         --xapian-search-color: var(--color-neutral-900);
         --sf-table-bg: var(--color-neutral-900);
+        --donation-accent-color: var(--color-violet-100);
         --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
         --table-border-color: var(--color-neutral-600);
         --table-stripe-bg: var(--color-neutral-900);
@@ -311,6 +345,108 @@
         --table-head-border-color: var(--color-neutral-500);
         --table-head-border-width: thin;
     }
+
+    /* ============================================================
+ *  HEADING COLOR BY PRODUcT
+ *  Using aliases from existing color palette:
+ *  writer → blue · impress → red · draw → amber · base → violet
+ *  calc → brand · math → red
+ *  ============================================================ */
+
+    /* --- dark mode (default and html.dark-mode) --- */
+
+    html.swriter {
+        --heading-color: var(--color-blue-800);
+    }
+
+    html.scalc {
+        --heading-color: var(--color-brand-800);
+    }
+
+    html.simpress {
+        --heading-color: var(--color-red-800);
+    }
+
+    html.sdraw {
+        --heading-color: var(--color-amber-800);
+    }
+
+    html.sbase {
+        --heading-color: var(--color-violet-800);
+    }
+
+    html.smath {
+        --heading-color: var(--color-red-800);
+    }
+
+    html.swriter {
+        --donation-accent-color: var(--color-amber-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-600) 0%, var(--color-amber-800) 100%);
+    }
+
+    html.scalc {
+        --donation-accent-color: var(--color-violet-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
+    }
+
+    html.simpress {
+        --donation-accent-color: var(--color-blue-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-600) 0%, var(--color-blue-800) 100%);
+    }
+
+    html.sdraw {
+        --donation-accent-color: var(--color-violet-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
+    }
+
+    html.sbase {
+        --donation-accent-color: var(--color-amber-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-600) 0%, var(--color-amber-800) 100%);
+    }
+
+    html.smath {
+        --donation-accent-color: var(--color-blue-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-600) 0%, var(--color-blue-800) 100%);
+    }
+
+
+
+    /* ============================================================
+ *  DONATION HOVER BACKGROUND BY PRODUCT
+ *  writer → blue · impress → red · draw → amber
+ *  base → violet · calc → brand · math → red
+ *  ============================================================ */
+
+    /* --- Light mode --- */
+    html.swriter {
+    --donation-accent-color: var(--color-amber-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-amber-400) 0%, var(--color-amber-600) 100%);
+}
+
+html.scalc {
+    --donation-accent-color: var(--color-violet-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
+}
+
+html.simpress {
+    --donation-accent-color: var(--color-blue-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-blue-400) 0%, var(--color-blue-600) 100%);
+}
+
+html.sdraw {
+    --donation-accent-color: var(--color-violet-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
+}
+
+html.sbase {
+    --donation-accent-color: var(--color-amber-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-amber-400) 0%, var(--color-amber-600) 100%);
+}
+
+html.smath {
+    --donation-accent-color: var(--color-blue-700);
+    --donation-hover-bg: linear-gradient(135deg, var(--color-blue-400) 0%, var(--color-blue-600) 100%);
+}
 
     #theme-toggle .sun {
         display: none;
@@ -399,6 +535,7 @@ html.dark-mode {
     --contents-current-border-color: var(--color-violet-300);
     --xapian-search-color: var(--color-neutral-900);
     --sf-table-bg: var(--color-neutral-900);
+    --donation-accent-color: var(--color-violet-100);
     --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
     --table-border-color: var(--color-neutral-600);
     --table-stripe-bg: var(--color-neutral-900);
@@ -408,6 +545,43 @@ html.dark-mode {
     --table-head-border-style: solid;
     --table-head-border-color: var(--color-neutral-500);
     --table-head-border-width: thin;
+
+    &.swriter {
+        --heading-color: var(--color-blue-800);
+         --donation-accent-color: var(--color-amber-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-600) 0%, var(--color-amber-800) 100%);
+    }
+
+    &.scalc {
+        --heading-color: var(--color-brand-800);
+        --donation-accent-color: var(--color-violet-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
+    }
+
+    &.simpress {
+        --heading-color: var(--color-red-800);
+        --donation-accent-color: var(--color-blue-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-600) 0%, var(--color-blue-800) 100%);
+    }
+
+    &.sdraw {
+        --heading-color: var(--color-amber-800);
+        --donation-accent-color: var(--color-violet-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-600) 0%, var(--color-violet-800) 100%);
+    }
+
+    &.sbase {
+        --heading-color: var(--color-violet-800);
+        --donation-accent-color: var(--color-amber-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-600) 0%, var(--color-amber-800) 100%);
+    }
+
+    &.smath {
+        --heading-color: var(--color-red-800);
+        --donation-accent-color: var(--color-blue-200);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-600) 0%, var(--color-blue-800) 100%);
+    }
+
 
     /* --- Theme icons (sun/moon) --- */
     #theme-toggle .sun {
@@ -452,6 +626,9 @@ html.dark-mode {
     }
 }
 
+
+
+
 /* ============================================================
  *  LIGHT MODE — MANUAL OVERRIDE
  *  Forces light theme when the OS is in dark mode
@@ -493,6 +670,7 @@ html.light-mode {
     --contents-current-border-color: var(--color-neutral-500);
     --xapian-search-color: var(--color-neutral-50);
     --sf-table-bg: inherit;
+    --donation-accent-color: var(--color-violet-700);
     --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
     --table-border-color: var(--color-neutral-400);
     --table-stripe-bg: var(--color-neutral-200);
@@ -502,6 +680,42 @@ html.light-mode {
     --table-head-border-style: none;
     --table-head-border-color: transparent;
     --table-head-border-width: 0;
+
+    &.swriter {
+        --heading-color: var(--color-blue-300);
+        --donation-accent-color: var(--color-amber-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-400) 0%, var(--color-amber-600) 100%);
+    }
+
+    &.scalc {
+        --heading-color: var(--color-brand-300);
+        --donation-accent-color: var(--color-violet-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
+    }
+
+    &.simpress {
+        --heading-color: var(--color-red-300);
+        --donation-accent-color: var(--color-blue-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-400) 0%, var(--color-blue-600) 100%);
+    }
+
+    &.sdraw {
+        --heading-color: var(--color-amber-300);
+        --donation-accent-color: var(--color-violet-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-violet-400) 0%, var(--color-violet-600) 100%);
+    }
+
+    &.sbase {
+        --heading-color: var(--color-violet-300);
+        --donation-accent-color: var(--color-amber-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-amber-400) 0%, var(--color-amber-600) 100%);
+    }
+
+    &.smath {
+        --heading-color: var(--color-red-300);
+        --donation-accent-color: var(--color-blue-700);
+        --donation-hover-bg: linear-gradient(135deg, var(--color-blue-400) 0%, var(--color-blue-600) 100%);
+    }
 
     #theme-toggle .sun {
         display: inline-block;
@@ -562,6 +776,7 @@ html.light-mode {
         background-color: var(--color-neutral-900);
     }
 }
+
 
 
 /* ============================================================
@@ -634,8 +849,8 @@ h6 {
 
 #theme-toggle {
     grid-area: theme-toggle;
-    width: 40px;
-    height: 40px;
+    align-self: center;
+    margin-top: .5rem;
     border: none;
     background: transparent;
     cursor: pointer;
@@ -666,7 +881,7 @@ h6 {
     grid-template-areas:
         "symbol logo"
         "dropdowns dropdowns";
-    gap: .8rem;
+    column-gap: 1rem;
     align-items: center;
 }
 
@@ -680,10 +895,10 @@ h6 {
     grid-area: symbol;
     width: 52px;
     height: 60px;
-    margin-top: .5rem;
+    align-self: center;
 }
 
-.symbol span {
+ .symbol span {
     width: 100%;
     height: 100%;
     background-repeat: no-repeat;
@@ -722,20 +937,21 @@ h6 {
     border-radius: 5rem;
     transition: background-color 0.8s ease-in-out, color 0.8s ease-in-out;
     text-decoration: none;
-    color: var(--text-accent-color);
+   color: var(--donation-accent-color);
     background: transparent;
-    border: 2px solid var(--text-accent-color);
+    border: 2px solid var(--donation-accent-color);
 
     &:hover {
         background: var(--donation-hover-bg);
         background-clip: padding-box;
-        border: 2px solid var(--text-accent-color);
+        border: 2px solid var(--donation-accent-color);
         box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
-        animation: mover-e-voltar 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        animation: move-and-back 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 }
 
-@keyframes mover-e-voltar {
+
+@keyframes move-and-back {
     0% {
         transform: translateY(0);
     }
@@ -1368,6 +1584,7 @@ input[type="search"]:not(#omega-autofocus) {
     color: var(--widget-color);
     outline: none;
     transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
     background-image: url(media/helpimg/search-line-dark.svg);
     background-repeat: no-repeat;
     background-position: 14px center;
@@ -1552,6 +1769,7 @@ input:not([type="submit"]):not([type="search"]):not([type="text"]):not([type="ch
     border-radius: 5rem;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .xapian-omega-search-button:hover {
@@ -1833,10 +2051,6 @@ aside input[type="checkbox"]:checked~.contents-treeview {
             "dropdowns dropdowns";
     }
 
-    /* .logo {
-        align-self: baseline;
-    } */
-
 }
 
 /* --- ≥960px (Small monitor Desktops) --- */
@@ -1864,7 +2078,7 @@ aside input[type="checkbox"]:checked~.contents-treeview {
 
     #TopLeftHeader {
         display: grid;
-        align-items: start;
+        align-items: end;
         grid-template-columns: auto 1fr;
         grid-template-areas:
             "symbol logo"

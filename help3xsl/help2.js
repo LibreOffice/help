@@ -261,10 +261,23 @@ function impl_Switches(){
  *  The Theme URL parameter is therefore the primary carrier and
  *  localStorage is only an extra layer (works on Firefox and
  *  whenever the help is served over http://).
+ *
+ *  Product accent classes live on <html> as well and are
+ *  derived from the DbPAR URL parameter.
  *  ============================================================ */
 
 var THEME_STORAGE_KEY = 'theme';
 var themeMediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+var PRODUCT_CLASSES = ['swriter', 'scalc', 'simpress', 'sdraw', 'sbase', 'smath'];
+var PRODUCT_MAP = {
+    WRITER: 'swriter',
+    CALC: 'scalc',
+    IMPRESS: 'simpress',
+    DRAW: 'sdraw',
+    BASE: 'sbase',
+    MATH: 'smath'
+};
 
 function getStoredTheme() {
     try { return localStorage.getItem(THEME_STORAGE_KEY); }
@@ -304,6 +317,20 @@ function applyTheme(theme) {
     root.classList.add(theme + '-mode');
 }
 
+// Apply product accent class (header/donation colors) on <html> based on DbPAR
+function applyProductFromUrl() {
+    var root = document.documentElement;
+    var dbPar = getParameterByName("DbPAR");
+
+    root.classList.remove.apply(root.classList, PRODUCT_CLASSES);
+
+    if (dbPar) {
+        var productClass = PRODUCT_MAP[dbPar.toUpperCase()];
+        if (productClass) {
+            root.classList.add(productClass);
+        }
+    }
+}
 
 // Determine effective theme from all sources
 function resolveTheme() {
@@ -336,6 +363,7 @@ function bindThemeToggle() {
 
 function initTheme() {
     applyTheme(resolveTheme());
+    applyProductFromUrl();
 
     // React to OS preference changes only when user has no explicit preference
     themeMediaQuery.addEventListener('change', function() {
