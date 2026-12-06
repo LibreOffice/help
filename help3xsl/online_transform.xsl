@@ -857,7 +857,7 @@
     <xsl:template match="menuitem | keycode | literal | widget">
         <span class="{local-name()}"><xsl:apply-templates /></span>
     </xsl:template>
-    <xsl:template match="menuitem | input | keycode | literal" mode="embedded">
+    <xsl:template match="menuitem | keycode | literal | widget" mode="embedded">
         <span class="{local-name()}"><xsl:apply-templates mode="embedded"/></span>
     </xsl:template>
 
