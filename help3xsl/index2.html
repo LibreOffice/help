@@ -47,8 +47,14 @@
             var bookmark = target.slice(target.indexOf('/') + 1, target.length);
             // tdf#156573 Replace character "?" by "%3F"
             bookmark = bookmark.replace("?", "%3F");
+
+            // Check first if the bookmark is a valid URI (tdf#155298)
+            if (isValidURI(bookmark)){
+                window.location.href = bookmark;
+                return;
+            }
             var file = hid2fileMap[bookmark];
-            // check first if a root bookmark @@nowidget@@ can be used
+            // check if a root bookmark @@nowidget@@ can be used
             if (file === undefined) {
                 var b2 = bookmark.substring(0, bookmark.lastIndexOf("/")) + '/@@nowidget@@';
                 file = hid2fileMap[b2];
@@ -70,7 +76,16 @@
             if (navigator.userAgent.indexOf("Linux") != -1) system = 'UNIX';
             window.location.replace(existingLang(navigator.language) + '/text/shared/05/new_help.html?&DbPAR=SHARED&System=' + system);
         }
-    });
+    } );
+    function isValidURI(str) {
+       try {
+          new URL(str);
+          return true;
+           }
+       catch {
+           return false;
+             }
+     }
 </script>
 </body>
 </html>
