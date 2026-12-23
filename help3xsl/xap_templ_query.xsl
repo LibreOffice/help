@@ -14,7 +14,6 @@ Usage:
 xsltproc xap_template_query.xsl <file.xhp>
 -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-    <xsl:param name="lang"/>
     <xsl:param name="productname"/>
     <xsl:param name="productversion"/>
     <xsl:output indent="yes" method="text"/>
@@ -22,6 +21,8 @@ xsltproc xap_template_query.xsl <file.xhp>
     <!-- Strings for the help UI page -->
     <xsl:variable name ="ui_contents"><xsl:apply-templates select="//variable[@id='contents']"/></xsl:variable>
     <xsl:variable name ="ui_pholderfullsearch"><xsl:apply-templates select="//variable[@id='pholderfullsearch']"/></xsl:variable>
+    <xsl:variable name="ui_pholderbmarksall"><xsl:apply-templates select="//variable[@id='pholderbmarksall']"/></xsl:variable>
+    <xsl:variable name ="ui_pholder"><xsl:apply-templates select="//variable[@id='pholder']"/></xsl:variable>
     <xsl:variable name ="ui_module"><xsl:apply-templates select="//variable[@id='module']"/></xsl:variable>
     <xsl:variable name ="ui_donate"><xsl:apply-templates select="//variable[@id='donate']"/></xsl:variable>
     <xsl:variable name ="ui_logo"><xsl:apply-templates select="//variable[@id='LibreOfficeHelp']"/></xsl:variable>
@@ -30,9 +31,20 @@ xsltproc xap_template_query.xsl <file.xhp>
     <xsl:variable name="ui_books"><xsl:apply-templates select="//variable[@id='books']"/></xsl:variable>
     <xsl:variable name="brand3" select="'%PRODUCTNAME'"/>
     <xsl:variable name="brand4" select="'%PRODUCTVERSION'"/>
-
+    <xsl:param name="lang"/>
+    <xsl:variable name="direction">
+        <xsl:choose>
+            <xsl:when test="$lang='ar' or $lang='fa' or $lang='he' or $lang='sd' or $lang='ur'">
+                <xsl:value-of select="'rtl'"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:value-of select="'ltr'"/>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:variable>
 <xsl:template match="/">
-<![CDATA[$httpheader{Content-Type,text/html; charset=utf-8}<!DOCTYPE html><html lang="]]><xsl:value-of select="$lang"/><![CDATA[">
+<![CDATA[$httpheader{Content-Type,text/html; charset=utf-8}<!DOCTYPE html>
+<html lang="]]><xsl:value-of select="$lang"/><![CDATA[" dir="]]><xsl:value-of select="$direction"/><![CDATA["/>
 <base href="]]><xsl:value-of select="$target"/><![CDATA["/>
 $set{flag_spelling,$ne{$cgi{SPELL},0}}
 $set{stemmer,$if{$cgi{STEMMER},$cgi{STEMMER},none}}
@@ -65,7 +77,7 @@ $def{PAGE,<input type=submit name="[" value="$1">}
 
 $def{SPAGE,<input type=submit name="[" value="$1" disabled=disabled>}
 
-    $def{NEXT,$if{$ne{$last,$msize},<input type=submit name="&gt;" value="]]><xsl:apply-templates select="//variable[@id='xap_next']"/><![CDATA[">}}
+$def{NEXT,$if{$ne{$last,$msize},<input type=submit name="&gt;" value="]]><xsl:apply-templates select="//variable[@id='xap_next']"/><![CDATA[">}}
 
 <head>
 <title>$if{$query,Omega Search: $html{$query},Omega Search}</title>
@@ -77,7 +89,6 @@ $def{SPAGE,<input type=submit name="[" value="$1" disabled=disabled>}
 <script type="text/javascript" src="help2.js" defer=""></script>
 <script type="text/javascript" src="a11y-toggle.js" defer=""></script>
 <script type="text/javascript" src="]]><xsl:value-of select="$lang"/><![CDATA[/contents.js" defer=""></script>
-<script type="text/javascript" src="help.js" defer=""></script>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <style>
 input[type=image] {
@@ -95,45 +106,56 @@ document.write("<span title=\""+D+" "+T+"\">]]><xsl:apply-templates select="//va
 </script>
 </head>
 <body>
-    <header id="TopLeftHeader">
-         <a class="symbol" href="]]><xsl:value-of select="$lang"/><![CDATA[/text/shared/05/new_help.html"><div></div></a>
-         <a class="logo" href="]]><xsl:value-of select="$lang"/><![CDATA[/text/shared/05/new_help.html">
-                <p dir="auto">]]><xsl:value-of select="$ui_logo"/><![CDATA[</p>
+<header class="header">
+   <div id="TopLeftHeader">
+         <a class="symbol" href="]]><xsl:value-of select="$lang"/><![CDATA[/text/shared/05/new_help.html">
+             <span class="symbol-white" aria-hidden="true"></span>
+             <span class="symbol-black" aria-hidden="true"></span>
          </a>
-        <div class="dropdowns">
-            <div class="modules">
-                <button type="button" data-a11y-toggle="modules-nav" id="modules" aria-haspopup="true" aria-expanded="false" aria-controls="modules-nav">]]>
-                    <xsl:value-of select="$ui_module"/><![CDATA[
-                </button>
-                <nav id="modules-nav" hidden=""/><!-- is filled in via setupModules() -->
-            </div>
-        </div>
-    </header>
-    <aside class="leftside">
+         <a class="logo" href="]]><xsl:value-of select="$lang"/><![CDATA[/text/shared/05/new_help.html">
+             <p dir="auto">]]><xsl:value-of select="$ui_logo"/><![CDATA[</p>
+         </a>
+         <div class="dropdowns">
+            <div class="modules"></div>
+         </div>
+    </div>
+    <div id="SearchFrame">
+         <div id="Bookmarks"></div>
+    </div>
+    <div id="DonationFrame">
+       <a href="https://www.libreoffice.org/donate/?pk_campaign=help" target ="_blank">
+       <span class="service-light" aria-hidden="true"></span>
+       <span class="service-dark" aria-hidden="true"></span>
+       <p dir="auto">]]><xsl:value-of select="$ui_donate"/><![CDATA[</p>
+       </a>
+    </div>
+    <button id="theme-toggle" aria-label="Toggle Theme">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="moon" aria-hidden="true"></span>
+    </button>
+</header>
+<aside class="leftside">
         <input id="accordion-1" name="accordion-menu" type="checkbox"/>
         <label for="accordion-1">]]><xsl:value-of select="$ui_contents"/><![CDATA[</label>
         <div id="Contents" class="contents-treeview"></div>
-    </aside>
-
-<div id="DonationFrame">
-    <div class="donation">
-        <p dir="auto"><a href="https://www.libreoffice.org/donate/?pk_campaign=help" target ="_blank">]]><xsl:value-of select="$ui_donate"/><![CDATA[</a></p>
-    </div>
-</div>
-<div id="SearchFrame">
-    <div class="xapian-omega-search">
-    </div>
-</div>
+</aside>
 <div id="DisplayArea">
-    <form name="P" method="get" action="]]><xsl:value-of select="$lang"/><![CDATA[/search" target="_top">
-<center>
-<input id="omega-autofocus" type=search name=P placeholder="]]><xsl:value-of select="$ui_pholderfullsearch"/>"<![CDATA[ value="$html{$query}" size=40 autofocus>
+    <div class="xapian-omega-search">
+        <form name="P" method="get" action="]]><xsl:value-of select="$lang"/><![CDATA[/search" target="_top">
+        <div style="text-align: center;">
+            <input id="omega-autofocus" type="search" name="P" placeholder="]]><xsl:value-of select="$ui_pholderfullsearch"/><![CDATA[" dir=auto  value="$html{$query}" size=40 autofocus>
 <script>
 if (!("autofocus" in document.createElement("input")))
  document.getElementById("omega-autofocus").focus();
 </script>
-<input type="submit" class="xapian-omega-search-button" value="&#x1f50d;"/>
+           <button type="submit" class="xapian-omega-search-button">
+              <span class="search-light" aria-hidden="true"></span>
+              <span class="search-dark" aria-hidden="true"></span>
+           </button>
+       </div>
+   </div>
 <hr>
+<div style="text-align: center;">
 <input type=radio name=DEFAULTOP value=and $if{$eq{$defaultop,and},checked}>]]><xsl:apply-templates select="//variable[@id='xap_match_all']"/><![CDATA[
 <input type=radio name=DEFAULTOP value=or $if{$eq{$defaultop,or},checked}>]]><xsl:apply-templates select="//variable[@id='xap_match_any']"/><![CDATA[
 $if{$opt{topterms},
@@ -158,8 +180,8 @@ $nice{$add{$topdoc,1}}-$nice{$last} ]]><xsl:apply-templates select="//variable[@
  $nice{$add{$topdoc,1}}$if{$ne{$add{$topdoc,1},$last},-$nice{$last}} ]]><xsl:apply-templates select="//variable[@id='xap_exactly']"/><![CDATA[}
 }
 <hr>
-
-</center>
+</div>
+</form>
 $if{$map{$queryterms,$set{U,$unstem{$_}}$set{F_$opt{U},$add{$opt{F_$opt{U}},$freq{$_}}}},$list{$unique{$map{$queryterms,$set{U,$unstem{$_}}$list{$html{$unique{$opt{U}}},<b>,</b>/<b>,</b>}:&nbsp;$nice{$opt{F_$opt{U}}}}},]]><xsl:apply-templates select="//variable[@id='xap_term_frequencies']"/><![CDATA[ ,$. ,}}
 <br><small>]]><xsl:apply-templates select="//variable[@id='xap_searchtimes']"/><![CDATA[</small>
 <table>
@@ -222,7 +244,7 @@ $if{$cgi{THRESHOLD},<input type=hidden name=THRESHOLD value="$html{$cgi{THRESHOL
 ${Preserve any B filters used - this needs modifying if you modify this template
   to have B on radio buttons, SELECT, etc}
 $map{$cgilist{B},<input type=hidden name=B value="$html{$_}">}
-</form>
+<!--</form>-->
 <hr><div align=right><i><small><a href="https://xapian.org/">$html{$version}</a></small></i></div>
     <footer>
         <h2 style="text-align: center;" dir="auto"><a href="https://books.libreoffice.org" target="_blank">]]><xsl:value-of select="$ui_books"/><![CDATA[</a></h2>
