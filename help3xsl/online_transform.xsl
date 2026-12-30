@@ -834,6 +834,7 @@
         <xsl:element name="{local-name()}">
             <xsl:attribute name="id"><xsl:value-of select="@id"/></xsl:attribute>
             <xsl:attribute name="dir">auto</xsl:attribute>
+            <xsl:attribute name="class"><xsl:value-of select="concat(local-name(),'-div')"/></xsl:attribute>
             <xsl:apply-templates />
         </xsl:element>
     </xsl:template>
@@ -841,6 +842,7 @@
         <xsl:element name="{concat('h',substring-after(local-name(),'h') + 1)}">
             <xsl:attribute name="id"><xsl:value-of select="@id"/></xsl:attribute>
             <xsl:attribute name="dir">auto</xsl:attribute>
+            <xsl:attribute name="class"><xsl:value-of select="concat(local-name(),'-div')"/></xsl:attribute>
             <xsl:apply-templates mode="embedded"/>
         </xsl:element>
     </xsl:template>
@@ -1015,16 +1017,20 @@
 
     <!-- Insert Paragraph -->
     <xsl:template name="insertpara">
-        <xsl:variable name="role">
-            <xsl:choose>
-                <xsl:when test="ancestor::table">
-                    <xsl:value-of select="concat(@role,'intable')"/>
-                </xsl:when>
-                <xsl:otherwise>
-                    <xsl:value-of select="@role"/>
-                </xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
+    <xsl:variable name="h" select="(preceding-sibling::h1|preceding-sibling::h2|preceding-sibling::h3
+          |preceding-sibling::h4|preceding-sibling::h5|preceding-sibling::h6)[last()]"/>
+    <xsl:variable name="role">
+        <xsl:choose>
+            <xsl:when test="ancestor::table"><xsl:value-of select="concat(@role,'intable')"/></xsl:when>
+            <xsl:when test="$h/self::h1"><xsl:value-of select="concat(@role,' h1-div')"/></xsl:when>
+            <xsl:when test="$h/self::h2"><xsl:value-of select="concat(@role,' h2-div')"/></xsl:when>
+            <xsl:when test="$h/self::h3"><xsl:value-of select="concat(@role,' h3-div')"/></xsl:when>
+            <xsl:when test="$h/self::h4"><xsl:value-of select="concat(@role,' h4-div')"/></xsl:when>
+            <xsl:when test="$h/self::h5"><xsl:value-of select="concat(@role,' h5-div')"/></xsl:when>
+            <xsl:when test="$h/self::h6"><xsl:value-of select="concat(@role,' h6-div')"/></xsl:when>
+            <xsl:otherwise><xsl:value-of select="@role"/></xsl:otherwise>
+        </xsl:choose>
+    </xsl:variable>
         <p id="{@id}" class="{$role}" dir="auto"><xsl:apply-templates /></p>
     </xsl:template>
 
