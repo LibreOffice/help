@@ -414,8 +414,16 @@
     </xsl:template>
 
     <!-- EMBED -->
-    <xsl:template match="embed"><xsl:call-template name="resolveembed"/></xsl:template>
-    <xsl:template match="embed" mode="embedded"><xsl:call-template name="resolveembed"/></xsl:template>
+    <xsl:template match="embed">
+        <xsl:call-template name="resolveembed">
+            <xsl:with-param name="level" select="@hlevel" />
+        </xsl:call-template>
+    </xsl:template>
+    <xsl:template match="embed" mode="embedded">
+        <xsl:call-template name="resolveembed">
+            <xsl:with-param name="level" select="@hlevel" />
+        </xsl:call-template>
+    </xsl:template>
 
     <!-- EMBEDVAR -->
     <xsl:template match="embedvar"><xsl:call-template name="resolveembedvar"/></xsl:template>
@@ -662,8 +670,11 @@
 
     <!-- SECTION -->
     <xsl:template match="section" mode="embedded">
+       <xsl:param name="level"/>
         <a id="{@id}"></a>
-        <xsl:apply-templates mode="embedded"/>
+        <xsl:apply-templates mode="embedded">
+            <xsl:with-param name="level2" select="$level"/>
+        </xsl:apply-templates>
     </xsl:template>
 
     <!-- SORT -->
@@ -839,12 +850,25 @@
         </xsl:element>
     </xsl:template>
     <xsl:template match="h1 | h2 | h3 | h4 | h5 | h6" mode="embedded">
-        <xsl:element name="{concat('h',substring-after(local-name(),'h') + 1)}">
+        <xsl:param name="level2"/>
+        <xsl:choose>
+        <xsl:when test="$level2='keep'">
+        <xsl:element name="{local-name()}">
             <xsl:attribute name="id"><xsl:value-of select="@id"/></xsl:attribute>
             <xsl:attribute name="dir">auto</xsl:attribute>
             <xsl:attribute name="class"><xsl:value-of select="concat(local-name(),'-div')"/></xsl:attribute>
             <xsl:apply-templates mode="embedded"/>
         </xsl:element>
+        </xsl:when>
+        <xsl:otherwise>
+        <xsl:element name="{concat('h',substring-after(local-name(),'h') + 1)}">
+            <xsl:attribute name="id"><xsl:value-of select="@id"/></xsl:attribute>
+            <xsl:attribute name="dir">auto</xsl:attribute>
+            <xsl:attribute name="class"><xsl:value-of select="concat('h',substring-after(local-name(),'h') + 1,'-div')"/></xsl:attribute>
+            <xsl:apply-templates mode="embedded"/>
+        </xsl:element>
+        </xsl:otherwise>
+        </xsl:choose>
     </xsl:template>
 
     <!-- INPUT -->
@@ -1190,10 +1214,13 @@
     <xsl:template name="insertembed">
         <xsl:param name="doc" />
         <xsl:param name="anchor" />
+        <xsl:param name="lvl" />
         <!-- different embed targets (also falsely used embed instead embedvar) -->
         <xsl:choose>
             <xsl:when test="$doc//section[@id=$anchor]"> <!-- first test for a section of that name -->
-                <xsl:apply-templates select="$doc//section[@id=$anchor]" mode="embedded"/>
+                <xsl:apply-templates select="$doc//section[@id=$anchor]" mode="embedded">
+                    <xsl:with-param name="level" select="$lvl"/>
+                </xsl:apply-templates>
             </xsl:when>
             <xsl:when test="$doc//paragraph[@id=$anchor]"> <!-- then test for a para of that name -->
                 <p class="embedded" dir="auto">
@@ -1476,6 +1503,7 @@
     </xsl:template>
 
     <xsl:template name="resolveembed">
+        <xsl:param name="level"/>
         <div class="embedded">
             <xsl:variable name="href"><xsl:value-of select="concat($urlpre,substring-before(@href,'#'))"/></xsl:variable>
             <xsl:variable name="anc"><xsl:value-of select="substring-after(@href,'#')"/></xsl:variable>
@@ -1483,6 +1511,7 @@
             <xsl:call-template name="insertembed">
                 <xsl:with-param name="doc" select="$docum" />
                 <xsl:with-param name="anchor" select="$anc" />
+                <xsl:with-param name="lvl" select="$level" />
             </xsl:call-template>
         </div>
     </xsl:template>
